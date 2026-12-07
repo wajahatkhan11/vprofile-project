@@ -63,6 +63,8 @@ pipeline {
                 withSonarQubeEnv('SonarQube') {
                     sh '''
                         ${SCANNER_HOME}/bin/sonar-scanner \
+                            -Dsonar.host.url=${SONAR_HOST_URL} \
+                            -Dsonar.login=${SONAR_AUTH_TOKEN} \
                             -Dsonar.projectKey=${SONAR_PROJECT_KEY} \
                             -Dsonar.projectName=${SONAR_PROJECT_NAME} \
                             -Dsonar.projectVersion=2.0.${BUILD_ID} \
