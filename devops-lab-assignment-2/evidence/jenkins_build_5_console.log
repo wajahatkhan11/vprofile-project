@@ -1,0 +1,673 @@
+﻿Started by user [8m[0mWajahat khan
+[8m[0m[Pipeline] Start of Pipeline
+[8m[0m[Pipeline] node
+Running on [8m[0mJenkins in /var/jenkins_home/workspace/VProfile-CI-Pipeline
+[8m[0m[Pipeline] {
+[8m[0m[Pipeline] withEnv
+[8m[0m[Pipeline] {
+[8m[0m[Pipeline] stage
+[8m[0m[Pipeline] { (Declarative: Tool Install)
+[8m[0m[Pipeline] tool
+[8m[0m[Pipeline] envVarsForTool
+[8m[0m[Pipeline] tool
+[8m[0m[Pipeline] envVarsForTool
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // stage
+[8m[0m[Pipeline] withEnv
+[8m[0m[Pipeline] {
+[8m[0m[Pipeline] stage
+[8m[0m[Pipeline] { (CHECKOUT)
+[8m[0m[Pipeline] tool
+[8m[0m[Pipeline] envVarsForTool
+[8m[0m[Pipeline] tool
+[8m[0m[Pipeline] envVarsForTool
+[8m[0m[Pipeline] withEnv
+[8m[0m[Pipeline] {
+[8m[0m[Pipeline] git
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/VProfile-CI-Pipeline/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/hkhcoder/vprofile-project.git # timeout=10
+Fetching upstream changes from https://github.com/hkhcoder/vprofile-project.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- https://github.com/hkhcoder/vprofile-project.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/local^{commit} # timeout=10
+Checking out Revision 9f22748bf6d3b6c14e0bc98a5db1c7167f1b509e (refs/remotes/origin/local)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 9f22748bf6d3b6c14e0bc98a5db1c7167f1b509e # timeout=10
+ > git branch -a -v --no-abbrev # timeout=10
+ > git branch -D local # timeout=10
+ > git checkout -b local 9f22748bf6d3b6c14e0bc98a5db1c7167f1b509e # timeout=10
+Commit message: "Change VM box from centos/stream9 to generic/centos9s"
+ > git rev-list --no-walk 9f22748bf6d3b6c14e0bc98a5db1c7167f1b509e # timeout=10
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // withEnv
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // stage
+[8m[0m[Pipeline] stage
+[8m[0m[Pipeline] { (BUILD)
+[8m[0m[Pipeline] tool
+[8m[0m[Pipeline] envVarsForTool
+[8m[0m[Pipeline] tool
+[8m[0m[Pipeline] envVarsForTool
+[8m[0m[Pipeline] withEnv
+[8m[0m[Pipeline] {
+[8m[0m[Pipeline] sh
++ mvn clean install -DskipTests
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.visualpathit:vprofile >----------------------
+[INFO] Building Visualpathit VProfile Webapp v2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ war ]---------------------------------
+[INFO] Loaded 24877 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[WARNING] The artifact org.hibernate:hibernate-validator:jar:6.2.0.Final has been relocated to org.hibernate.validator:hibernate-validator:jar:6.2.0.Final
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ vprofile ---
+[INFO] Deleting /var/jenkins_home/workspace/VProfile-CI-Pipeline/target
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ vprofile ---
+[INFO] Copying 5 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- jacoco:0.8.9:prepare-agent (jacoco-initialize) @ vprofile ---
+[INFO] argLine set to -javaagent:/var/jenkins_home/.m2/repository/org/jacoco/org.jacoco.agent/0.8.9/org.jacoco.agent-0.8.9-runtime.jar=destfile=/var/jenkins_home/workspace/VProfile-CI-Pipeline/target/jacoco.exec
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ vprofile ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 25 source files with javac [debug target 17] to target/classes
+[WARNING] system modules path not set in conjunction with -source 17
+[INFO] Annotation processing is enabled because one or more processors were found
+  on the class path. A future release of javac may disable annotation processing
+  unless at least one processor is specified by name (-processor), or a search
+  path is specified (--processor-path, --processor-module-path), or annotation
+  processing is enabled explicitly (-proc:only, -proc:full).
+  Use -Xlint:-options to suppress this message.
+  Use -proc:none to disable annotation processing.
+[INFO] /var/jenkins_home/workspace/VProfile-CI-Pipeline/src/main/java/com/visualpathit/account/controller/ElasticSearchController.java: /var/jenkins_home/workspace/VProfile-CI-Pipeline/src/main/java/com/visualpathit/account/controller/ElasticSearchController.java uses or overrides a deprecated API.
+[INFO] /var/jenkins_home/workspace/VProfile-CI-Pipeline/src/main/java/com/visualpathit/account/controller/ElasticSearchController.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ vprofile ---
+[INFO] skip non existing resourceDirectory /var/jenkins_home/workspace/VProfile-CI-Pipeline/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ vprofile ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 5 source files with javac [debug target 17] to target/test-classes
+[WARNING] system modules path not set in conjunction with -source 17
+[INFO] Annotation processing is enabled because one or more processors were found
+  on the class path. A future release of javac may disable annotation processing
+  unless at least one processor is specified by name (-processor), or a search
+  path is specified (--processor-path, --processor-module-path), or annotation
+  processing is enabled explicitly (-proc:only, -proc:full).
+  Use -Xlint:-options to suppress this message.
+  Use -proc:none to disable annotation processing.
+[INFO] /var/jenkins_home/workspace/VProfile-CI-Pipeline/src/test/java/com/visualpathit/account/controllerTest/UserControllerTest.java: Some input files use or override a deprecated API.
+[INFO] /var/jenkins_home/workspace/VProfile-CI-Pipeline/src/test/java/com/visualpathit/account/controllerTest/UserControllerTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ vprofile ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- war:3.4.0:war (default-war) @ vprofile ---
+[INFO] Packaging webapp
+[INFO] Assembling webapp [vprofile] in [/var/jenkins_home/workspace/VProfile-CI-Pipeline/target/vprofile-v2]
+[INFO] Processing war project
+[INFO] Copying webapp resources [/var/jenkins_home/workspace/VProfile-CI-Pipeline/src/main/webapp]
+[INFO] Building war: /var/jenkins_home/workspace/VProfile-CI-Pipeline/target/vprofile-v2.war
+[INFO] 
+[INFO] --- jacoco:0.8.9:report (jacoco-site) @ vprofile ---
+[INFO] Skipping JaCoCo execution due to missing execution data file.
+[INFO] 
+[INFO] --- install:3.2.0:install (default-install) @ vprofile ---
+[INFO] Installing /var/jenkins_home/workspace/VProfile-CI-Pipeline/pom.xml to /var/jenkins_home/.m2/repository/com/visualpathit/vprofile/v2/vprofile-v2.pom
+[INFO] Installing /var/jenkins_home/workspace/VProfile-CI-Pipeline/target/vprofile-v2.war to /var/jenkins_home/.m2/repository/com/visualpathit/vprofile/v2/vprofile-v2.war
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.011 s
+[INFO] Finished at: 2026-12-13T22:47:23Z
+[INFO] ------------------------------------------------------------------------
+Post stage
+[8m[0m[Pipeline] echo
+Now Archiving...
+[8m[0m[Pipeline] archiveArtifacts
+Archiving artifacts
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // withEnv
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // stage
+[8m[0m[Pipeline] stage
+[8m[0m[Pipeline] { (UNIT TEST)
+[8m[0m[Pipeline] tool
+[8m[0m[Pipeline] envVarsForTool
+[8m[0m[Pipeline] tool
+[8m[0m[Pipeline] envVarsForTool
+[8m[0m[Pipeline] withEnv
+[8m[0m[Pipeline] {
+[8m[0m[Pipeline] sh
++ mvn test
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.visualpathit:vprofile >----------------------
+[INFO] Building Visualpathit VProfile Webapp v2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ war ]---------------------------------
+[INFO] Loaded 24877 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[WARNING] The artifact org.hibernate:hibernate-validator:jar:6.2.0.Final has been relocated to org.hibernate.validator:hibernate-validator:jar:6.2.0.Final
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ vprofile ---
+[INFO] Copying 5 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- jacoco:0.8.9:prepare-agent (jacoco-initialize) @ vprofile ---
+[INFO] argLine set to -javaagent:/var/jenkins_home/.m2/repository/org/jacoco/org.jacoco.agent/0.8.9/org.jacoco.agent-0.8.9-runtime.jar=destfile=/var/jenkins_home/workspace/VProfile-CI-Pipeline/target/jacoco.exec
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ vprofile ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ vprofile ---
+[INFO] skip non existing resourceDirectory /var/jenkins_home/workspace/VProfile-CI-Pipeline/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ vprofile ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ vprofile ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.visualpathit.account.modelTest.UserTest
+Test Completed
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.053 s -- in com.visualpathit.account.modelTest.UserTest
+[INFO] Running com.visualpathit.account.modelTest.RoleTest
+Test Completed
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.visualpathit.account.modelTest.RoleTest
+[INFO] Running com.visualpathit.account.controllerTest.SampleTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.visualpathit.account.controllerTest.SampleTest
+[INFO] Running com.visualpathit.account.controllerTest.UserControllerTest
+WARNING: A Java agent has been loaded dynamically (/var/jenkins_home/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.6/byte-buddy-agent-1.14.6.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+22:47:28,869 |-INFO in ch.qos.logback.classic.LoggerContext[default] - This is logback-classic version 1.5.6
+22:47:28,873 |-INFO in ch.qos.logback.classic.util.ContextInitializer@10131289 - Here is a list of configurators discovered as a service, by rank: 
+22:47:28,873 |-INFO in ch.qos.logback.classic.util.ContextInitializer@10131289 -   org.springframework.boot.logging.logback.RootLogLevelConfigurator
+22:47:28,873 |-INFO in ch.qos.logback.classic.util.ContextInitializer@10131289 - They will be invoked in order until ExecutionStatus.DO_NOT_INVOKE_NEXT_IF_ANY is returned.
+22:47:28,873 |-INFO in ch.qos.logback.classic.util.ContextInitializer@10131289 - Constructed configurator of type class org.springframework.boot.logging.logback.RootLogLevelConfigurator
+22:47:28,879 |-INFO in ch.qos.logback.classic.util.ContextInitializer@10131289 - org.springframework.boot.logging.logback.RootLogLevelConfigurator.configure() call lasted 0 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+22:47:28,879 |-INFO in ch.qos.logback.classic.util.ContextInitializer@10131289 - Trying to configure with ch.qos.logback.classic.joran.SerializedModelConfigurator
+22:47:28,881 |-INFO in ch.qos.logback.classic.util.ContextInitializer@10131289 - Constructed configurator of type class ch.qos.logback.classic.joran.SerializedModelConfigurator
+22:47:28,883 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.scmo]
+22:47:28,883 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback.scmo]
+22:47:28,883 |-INFO in ch.qos.logback.classic.util.ContextInitializer@10131289 - ch.qos.logback.classic.joran.SerializedModelConfigurator.configure() call lasted 2 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+22:47:28,883 |-INFO in ch.qos.logback.classic.util.ContextInitializer@10131289 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:47:28,885 |-INFO in ch.qos.logback.classic.util.ContextInitializer@10131289 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:47:28,886 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+22:47:28,886 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [file:/var/jenkins_home/workspace/VProfile-CI-Pipeline/target/classes/logback.xml]
+22:47:28,979 |-WARN in ch.qos.logback.classic.joran.action.LevelAction - <level> element is deprecated. Near [level] on line 20
+22:47:28,979 |-WARN in ch.qos.logback.classic.joran.action.LevelAction - Please use "level" attribute within <logger> or <root> elements instead.
+22:47:29,064 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [STDOUT]
+22:47:29,064 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+22:47:29,079 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+22:47:29,131 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [com.visualpathit.account] to OFF
+22:47:29,131 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.springframework] to OFF
+22:47:29,131 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.hibernate] to OFF
+22:47:29,131 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.hibernate.SQL] to OFF
+22:47:29,131 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.hibernate.type] to OFF
+22:47:29,132 |-INFO in ch.qos.logback.classic.model.processor.LevelModelHandler - ROOT level set to OFF
+22:47:29,132 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [STDOUT] to Logger[ROOT]
+22:47:29,133 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@c5e69a5 - End of configuration.
+22:47:29,135 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@64a1116a - Registering current configuration as safe fallback point
+22:47:29,135 |-INFO in ch.qos.logback.classic.util.ContextInitializer@10131289 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 250 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.172 s -- in com.visualpathit.account.controllerTest.UserControllerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.416 s
+[INFO] Finished at: 2026-12-13T22:47:30Z
+[INFO] ------------------------------------------------------------------------
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // withEnv
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // stage
+[8m[0m[Pipeline] stage
+[8m[0m[Pipeline] { (INTEGRATION TEST)
+[8m[0m[Pipeline] tool
+[8m[0m[Pipeline] envVarsForTool
+[8m[0m[Pipeline] tool
+[8m[0m[Pipeline] envVarsForTool
+[8m[0m[Pipeline] withEnv
+[8m[0m[Pipeline] {
+[8m[0m[Pipeline] sh
++ mvn verify -DskipUnitTests
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.visualpathit:vprofile >----------------------
+[INFO] Building Visualpathit VProfile Webapp v2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ war ]---------------------------------
+[INFO] Loaded 24877 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[WARNING] The artifact org.hibernate:hibernate-validator:jar:6.2.0.Final has been relocated to org.hibernate.validator:hibernate-validator:jar:6.2.0.Final
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ vprofile ---
+[INFO] Copying 5 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- jacoco:0.8.9:prepare-agent (jacoco-initialize) @ vprofile ---
+[INFO] argLine set to -javaagent:/var/jenkins_home/.m2/repository/org/jacoco/org.jacoco.agent/0.8.9/org.jacoco.agent-0.8.9-runtime.jar=destfile=/var/jenkins_home/workspace/VProfile-CI-Pipeline/target/jacoco.exec
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ vprofile ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ vprofile ---
+[INFO] skip non existing resourceDirectory /var/jenkins_home/workspace/VProfile-CI-Pipeline/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ vprofile ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ vprofile ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.visualpathit.account.modelTest.UserTest
+Test Completed
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in com.visualpathit.account.modelTest.UserTest
+[INFO] Running com.visualpathit.account.modelTest.RoleTest
+Test Completed
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.visualpathit.account.modelTest.RoleTest
+[INFO] Running com.visualpathit.account.controllerTest.SampleTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.visualpathit.account.controllerTest.SampleTest
+[INFO] Running com.visualpathit.account.controllerTest.UserControllerTest
+WARNING: A Java agent has been loaded dynamically (/var/jenkins_home/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.6/byte-buddy-agent-1.14.6.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+22:47:35,964 |-INFO in ch.qos.logback.classic.LoggerContext[default] - This is logback-classic version 1.5.6
+22:47:35,968 |-INFO in ch.qos.logback.classic.util.ContextInitializer@10131289 - Here is a list of configurators discovered as a service, by rank: 
+22:47:35,968 |-INFO in ch.qos.logback.classic.util.ContextInitializer@10131289 -   org.springframework.boot.logging.logback.RootLogLevelConfigurator
+22:47:35,968 |-INFO in ch.qos.logback.classic.util.ContextInitializer@10131289 - They will be invoked in order until ExecutionStatus.DO_NOT_INVOKE_NEXT_IF_ANY is returned.
+22:47:35,968 |-INFO in ch.qos.logback.classic.util.ContextInitializer@10131289 - Constructed configurator of type class org.springframework.boot.logging.logback.RootLogLevelConfigurator
+22:47:35,975 |-INFO in ch.qos.logback.classic.util.ContextInitializer@10131289 - org.springframework.boot.logging.logback.RootLogLevelConfigurator.configure() call lasted 1 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+22:47:35,975 |-INFO in ch.qos.logback.classic.util.ContextInitializer@10131289 - Trying to configure with ch.qos.logback.classic.joran.SerializedModelConfigurator
+22:47:35,976 |-INFO in ch.qos.logback.classic.util.ContextInitializer@10131289 - Constructed configurator of type class ch.qos.logback.classic.joran.SerializedModelConfigurator
+22:47:35,981 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.scmo]
+22:47:35,981 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback.scmo]
+22:47:35,981 |-INFO in ch.qos.logback.classic.util.ContextInitializer@10131289 - ch.qos.logback.classic.joran.SerializedModelConfigurator.configure() call lasted 5 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+22:47:35,981 |-INFO in ch.qos.logback.classic.util.ContextInitializer@10131289 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:47:35,984 |-INFO in ch.qos.logback.classic.util.ContextInitializer@10131289 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:47:35,985 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+22:47:35,986 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [file:/var/jenkins_home/workspace/VProfile-CI-Pipeline/target/classes/logback.xml]
+22:47:36,089 |-WARN in ch.qos.logback.classic.joran.action.LevelAction - <level> element is deprecated. Near [level] on line 20
+22:47:36,089 |-WARN in ch.qos.logback.classic.joran.action.LevelAction - Please use "level" attribute within <logger> or <root> elements instead.
+22:47:36,180 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [STDOUT]
+22:47:36,180 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+22:47:36,196 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+22:47:36,249 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [com.visualpathit.account] to OFF
+22:47:36,249 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.springframework] to OFF
+22:47:36,249 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.hibernate] to OFF
+22:47:36,249 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.hibernate.SQL] to OFF
+22:47:36,249 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.hibernate.type] to OFF
+22:47:36,249 |-INFO in ch.qos.logback.classic.model.processor.LevelModelHandler - ROOT level set to OFF
+22:47:36,250 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [STDOUT] to Logger[ROOT]
+22:47:36,251 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@c5e69a5 - End of configuration.
+22:47:36,253 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@64a1116a - Registering current configuration as safe fallback point
+22:47:36,253 |-INFO in ch.qos.logback.classic.util.ContextInitializer@10131289 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 269 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.260 s -- in com.visualpathit.account.controllerTest.UserControllerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- war:3.4.0:war (default-war) @ vprofile ---
+[INFO] Packaging webapp
+[INFO] Assembling webapp [vprofile] in [/var/jenkins_home/workspace/VProfile-CI-Pipeline/target/vprofile-v2]
+[INFO] Processing war project
+[INFO] Copying webapp resources [/var/jenkins_home/workspace/VProfile-CI-Pipeline/src/main/webapp]
+[INFO] Building war: /var/jenkins_home/workspace/VProfile-CI-Pipeline/target/vprofile-v2.war
+[INFO] 
+[INFO] --- jacoco:0.8.9:report (jacoco-site) @ vprofile ---
+[INFO] Loading execution data file /var/jenkins_home/workspace/VProfile-CI-Pipeline/target/jacoco.exec
+[INFO] Analyzed bundle 'Visualpathit VProfile Webapp' with 19 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.476 s
+[INFO] Finished at: 2026-12-13T22:47:38Z
+[INFO] ------------------------------------------------------------------------
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // withEnv
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // stage
+[8m[0m[Pipeline] stage
+[8m[0m[Pipeline] { (CODE ANALYSIS WITH CHECKSTYLE)
+[8m[0m[Pipeline] tool
+[8m[0m[Pipeline] envVarsForTool
+[8m[0m[Pipeline] tool
+[8m[0m[Pipeline] envVarsForTool
+[8m[0m[Pipeline] withEnv
+[8m[0m[Pipeline] {
+[8m[0m[Pipeline] sh
++ mvn checkstyle:checkstyle
+[INFO] Scanning for projects...
+[INFO] Loaded 24877 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ---------------------< com.visualpathit:vprofile >----------------------
+[INFO] Building Visualpathit VProfile Webapp v2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ war ]---------------------------------
+[WARNING] The artifact org.hibernate:hibernate-validator:jar:6.2.0.Final has been relocated to org.hibernate.validator:hibernate-validator:jar:6.2.0.Final
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- checkstyle:3.6.0:checkstyle (default-cli) @ vprofile ---
+[INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+[INFO] There are 641 errors reported by Checkstyle 9.3 with sun_checks.xml ruleset.
+[WARNING] Unable to locate Source XRef to link to -- DISABLED
+[WARNING] Unable to locate Test Source XRef to link to -- DISABLED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.549 s
+[INFO] Finished at: 2026-12-13T22:47:43Z
+[INFO] ------------------------------------------------------------------------
+Post stage
+[8m[0m[Pipeline] echo
+Generated Analysis Result
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // withEnv
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // stage
+[8m[0m[Pipeline] stage
+[8m[0m[Pipeline] { (CODE ANALYSIS with SONARQUBE)
+[8m[0m[Pipeline] tool
+[8m[0m[Pipeline] withEnv
+[8m[0m[Pipeline] {
+[8m[0m[Pipeline] tool
+[8m[0m[Pipeline] envVarsForTool
+[8m[0m[Pipeline] tool
+[8m[0m[Pipeline] envVarsForTool
+[8m[0m[Pipeline] withEnv
+[8m[0m[Pipeline] {
+[8m[0m[Pipeline] withSonarQubeEnv
+Injecting SonarQube environment variables using the configuration: sonar-pro
+[8m[0m[Pipeline] {
+[8m[0m[Pipeline] sh
++ /var/jenkins_home/tools/hudson.plugins.sonar.SonarRunnerInstallation/sonarscanner4/bin/sonar-scanner -Dsonar.projectKey=vprofile -Dsonar.projectName=vprofile-repo -Dsonar.projectVersion=1.0 -Dsonar.sources=src/ -Dsonar.java.binaries=target/test-classes/com/visualpathit/account/controllerTest/ -Dsonar.junit.reportsPath=target/surefire-reports/ -Dsonar.jacoco.reportsPath=target/jacoco.exec -Dsonar.java.checkstyle.reportPaths=target/checkstyle-result.xml
+22:47:44.096 INFO  Scanner configuration file: /var/jenkins_home/tools/hudson.plugins.sonar.SonarRunnerInstallation/sonarscanner4/conf/sonar-scanner.properties
+22:47:44.101 INFO  Project root configuration file: NONE
+22:47:44.121 INFO  SonarScanner CLI 8.5.0.16571
+22:47:44.125 INFO  Linux 6.18.58.1-microsoft-standard-WSL2 amd64
+22:47:46.642 INFO  Communicating with SonarQube Server 9.9.8.100196
+22:47:47.088 INFO  Load global settings
+22:47:47.200 INFO  Load global settings (done) | time=112ms
+22:47:47.201 INFO  Server id: 74C15348-AaJxXef3OP_NkJfTWJMF
+22:47:47.205 INFO  User cache: /var/jenkins_home/.sonar/cache
+22:47:47.210 INFO  Load/download plugins
+22:47:47.210 INFO  Load plugins index
+22:47:47.249 INFO  Load plugins index (done) | time=39ms
+22:47:47.317 INFO  Load/download plugins (done) | time=107ms
+22:47:47.786 INFO  Process project properties
+22:47:47.793 INFO  Process project properties (done) | time=7ms
+22:47:47.797 INFO  Execute project builders
+22:47:47.798 INFO  Execute project builders (done) | time=1ms
+22:47:47.802 INFO  Project key: vprofile
+22:47:47.802 INFO  Base dir: /var/jenkins_home/workspace/VProfile-CI-Pipeline
+22:47:47.802 INFO  Working dir: /var/jenkins_home/workspace/VProfile-CI-Pipeline/.scannerwork
+22:47:47.808 INFO  Load project settings for component key: 'vprofile'
+22:47:47.929 INFO  Load project settings for component key: 'vprofile' (done) | time=121ms
+22:47:48.032 INFO  Auto-configuring with CI 'Jenkins'
+22:47:48.036 INFO  Load quality profiles
+22:47:48.100 INFO  Load quality profiles (done) | time=64ms
+22:47:48.114 INFO  Load active rules
+22:47:49.553 INFO  Load active rules (done) | time=1439ms
+22:47:49.558 INFO  Load analysis cache
+22:47:49.584 INFO  Load analysis cache (844 bytes) | time=26ms
+22:47:49.628 INFO  Load project repositories
+22:47:49.655 INFO  Load project repositories (done) | time=27ms
+22:47:49.688 INFO  Indexing files...
+22:47:49.689 INFO  Project configuration:
+22:47:49.936 INFO  156 files indexed
+22:47:49.937 INFO  0 files ignored because of scm ignore settings
+22:47:49.938 INFO  Quality profile for css: Sonar way
+22:47:49.938 INFO  Quality profile for java: Sonar way
+22:47:49.938 INFO  Quality profile for js: Sonar way
+22:47:49.938 INFO  Quality profile for jsp: Sonar way
+22:47:49.938 INFO  Quality profile for xml: Sonar way
+22:47:49.938 INFO  ------------- Run sensors on module vprofile-repo
+22:47:50.020 INFO  Load metrics repository
+22:47:50.043 INFO  Load metrics repository (done) | time=23ms
+22:47:51.402 INFO  Sensor JavaSensor [java]
+22:47:51.410 INFO  Configured Java source version (sonar.java.source): none
+22:47:51.413 INFO  JavaClasspath initialization
+22:47:51.415 INFO  JavaClasspath initialization (done) | time=2ms
+22:47:51.415 INFO  JavaTestClasspath initialization
+22:47:51.415 INFO  JavaTestClasspath initialization (done) | time=0ms
+22:47:51.428 INFO  Server-side caching is enabled. The Java analyzer will not try to leverage data from a previous analysis.
+22:47:51.430 INFO  Using ECJ batch to parse 30 Main java source files with batch size 102 KB.
+22:47:51.627 INFO  Starting batch processing.
+22:47:52.075 INFO  The Java analyzer cannot skip unchanged files in this context. A full analysis is performed for all files.
+22:47:53.343 INFO  100% analyzed
+22:47:53.343 INFO  Batch processing: Done.
+22:47:53.344 INFO  Did not optimize analysis for any files, performed a full analysis for all 30 files.
+22:47:53.345 WARN  Dependencies/libraries were not provided for analysis of SOURCE files. The 'sonar.java.libraries' property is empty. Verify your configuration, as you might end up with less precise results.
+22:47:53.346 WARN  Unresolved imports/types have been detected during analysis. Enable DEBUG mode to see them.
+22:47:53.346 WARN  Use of preview features have been detected during analysis. Enable DEBUG mode to see them.
+22:47:53.347 INFO  No "Test" source files to scan.
+22:47:53.347 INFO  No "Generated" source files to scan.
+22:47:53.347 INFO  Sensor JavaSensor [java] (done) | time=1945ms
+22:47:53.347 INFO  Sensor JaCoCo XML Report Importer [jacoco]
+22:47:53.348 INFO  'sonar.coverage.jacoco.xmlReportPaths' is not defined. Using default locations: target/site/jacoco/jacoco.xml,target/site/jacoco-it/jacoco.xml,build/reports/jacoco/test/jacocoTestReport.xml
+22:47:53.350 INFO  Importing 1 report(s). Turn your logs in debug mode in order to see the exhaustive list.
+22:47:53.383 INFO  Sensor JaCoCo XML Report Importer [jacoco] (done) | time=36ms
+22:47:53.383 INFO  Sensor JavaScript analysis [javascript]
+22:47:55.264 ERROR Error when running: 'node -v'. Is Node.js available during analysis?
+org.sonarsource.nodejs.NodeCommandException: Error when running: 'node -v'. Is Node.js available during analysis?
+	at org.sonarsource.nodejs.NodeCommand.start(NodeCommand.java:79)
+	at org.sonarsource.nodejs.NodeCommandBuilderImpl.getVersion(NodeCommandBuilderImpl.java:203)
+	at org.sonarsource.nodejs.NodeCommandBuilderImpl.checkNodeCompatibility(NodeCommandBuilderImpl.java:169)
+	at org.sonarsource.nodejs.NodeCommandBuilderImpl.build(NodeCommandBuilderImpl.java:143)
+	at org.sonar.plugins.javascript.eslint.EslintBridgeServerImpl.initNodeCommand(EslintBridgeServerImpl.java:201)
+	at org.sonar.plugins.javascript.eslint.EslintBridgeServerImpl.startServer(EslintBridgeServerImpl.java:142)
+	at org.sonar.plugins.javascript.eslint.EslintBridgeServerImpl.startServerLazily(EslintBridgeServerImpl.java:233)
+	at org.sonar.plugins.javascript.eslint.AbstractEslintSensor.execute(AbstractEslintSensor.java:68)
+	at org.sonar.scanner.sensor.AbstractSensorWrapper.analyse(AbstractSensorWrapper.java:64)
+	at org.sonar.scanner.sensor.ModuleSensorsExecutor.execute(ModuleSensorsExecutor.java:88)
+	at org.sonar.scanner.sensor.ModuleSensorsExecutor.lambda$execute$1(ModuleSensorsExecutor.java:61)
+	at org.sonar.scanner.sensor.ModuleSensorsExecutor.withModuleStrategy(ModuleSensorsExecutor.java:79)
+	at org.sonar.scanner.sensor.ModuleSensorsExecutor.execute(ModuleSensorsExecutor.java:61)
+	at org.sonar.scanner.scan.SpringModuleScanContainer.doAfterStart(SpringModuleScanContainer.java:82)
+	at org.sonar.core.platform.SpringComponentContainer.startComponents(SpringComponentContainer.java:188)
+	at org.sonar.core.platform.SpringComponentContainer.execute(SpringComponentContainer.java:167)
+	at org.sonar.scanner.scan.SpringProjectScanContainer.scan(SpringProjectScanContainer.java:403)
+	at org.sonar.scanner.scan.SpringProjectScanContainer.scanRecursively(SpringProjectScanContainer.java:399)
+	at org.sonar.scanner.scan.SpringProjectScanContainer.doAfterStart(SpringProjectScanContainer.java:368)
+	at org.sonar.core.platform.SpringComponentContainer.startComponents(SpringComponentContainer.java:188)
+	at org.sonar.core.platform.SpringComponentContainer.execute(SpringComponentContainer.java:167)
+	at org.sonar.scanner.bootstrap.SpringGlobalContainer.doAfterStart(SpringGlobalContainer.java:137)
+	at org.sonar.core.platform.SpringComponentContainer.startComponents(SpringComponentContainer.java:188)
+	at org.sonar.core.platform.SpringComponentContainer.execute(SpringComponentContainer.java:167)
+	at org.sonar.batch.bootstrapper.Batch.doExecute(Batch.java:72)
+	at org.sonar.batch.bootstrapper.Batch.execute(Batch.java:66)
+	at org.sonarsource.scanner.lib.internal.batch.BatchIsolatedLauncher.execute(BatchIsolatedLauncher.java:41)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source)
+	at java.base/java.lang.reflect.Method.invoke(Unknown Source)
+	at org.sonarsource.scanner.lib.internal.facade.inprocess.IsolatedLauncherProxy.invoke(IsolatedLauncherProxy.java:62)
+	at jdk.proxy3/jdk.proxy3.$Proxy2.execute(Unknown Source)
+	at org.sonarsource.scanner.lib.internal.facade.inprocess.InProcessScannerEngineFacade.doAnalyze(InProcessScannerEngineFacade.java:38)
+	at org.sonarsource.scanner.lib.internal.facade.AbstractScannerEngineFacade.analyze(AbstractScannerEngineFacade.java:65)
+	at org.sonarsource.scanner.cli.Main.analyze(Main.java:79)
+	at org.sonarsource.scanner.cli.Main.main(Main.java:64)
+Caused by: java.io.IOException: Cannot run program "node": Exec failed, error: 2 (No such file or directory) 
+	at java.base/java.lang.ProcessBuilder.start(Unknown Source)
+	at java.base/java.lang.ProcessBuilder.start(Unknown Source)
+	at org.sonarsource.nodejs.ProcessWrapperImpl.startProcess(ProcessWrapperImpl.java:39)
+	at org.sonarsource.nodejs.NodeCommand.start(NodeCommand.java:77)
+	... 34 common frames omitted
+Caused by: java.io.IOException: Exec failed, error: 2 (No such file or directory) 
+	at java.base/java.lang.ProcessImpl.forkAndExec(Native Method)
+	at java.base/java.lang.ProcessImpl.<init>(Unknown Source)
+	at java.base/java.lang.ProcessImpl.start(Unknown Source)
+	... 38 common frames omitted
+
+22:47:55.265 INFO  Hit the cache for 0 out of 0
+22:47:55.265 INFO  Miss the cache for 0 out of 0
+22:47:55.265 INFO  Sensor JavaScript analysis [javascript] (done) | time=1882ms
+22:47:55.265 INFO  Sensor TypeScript analysis [javascript]
+22:47:55.266 INFO  No input files found for analysis
+22:47:55.266 INFO  Hit the cache for 0 out of 0
+22:47:55.266 INFO  Miss the cache for 0 out of 0
+22:47:55.266 INFO  Sensor TypeScript analysis [javascript] (done) | time=1ms
+22:47:55.266 INFO  Sensor CSS Rules [javascript]
+22:47:55.267 INFO  Hit the cache for 0 out of 0
+22:47:55.267 INFO  Miss the cache for 0 out of 0
+22:47:55.267 INFO  Sensor CSS Rules [javascript] (done) | time=1ms
+22:47:55.267 INFO  Sensor CSS Metrics [javascript]
+22:47:55.667 INFO  Sensor CSS Metrics [javascript] (done) | time=400ms
+22:47:55.667 INFO  Sensor C# Project Type Information [csharp]
+22:47:55.668 INFO  Sensor C# Project Type Information [csharp] (done) | time=1ms
+22:47:55.668 INFO  Sensor C# Analysis Log [csharp]
+22:47:55.688 INFO  Sensor C# Analysis Log [csharp] (done) | time=20ms
+22:47:55.688 INFO  Sensor C# Properties [csharp]
+22:47:55.688 INFO  Sensor C# Properties [csharp] (done) | time=0ms
+22:47:55.688 INFO  Sensor Import of Checkstyle issues [java]
+22:47:55.690 INFO  Importing /var/jenkins_home/workspace/VProfile-CI-Pipeline/target/checkstyle-result.xml
+22:47:55.780 INFO  Sensor Import of Checkstyle issues [java] (done) | time=91ms
+22:47:55.780 INFO  Sensor SurefireSensor [java]
+22:47:55.780 INFO  parsing [/var/jenkins_home/workspace/VProfile-CI-Pipeline/target/surefire-reports]
+22:47:55.804 INFO  Sensor SurefireSensor [java] (done) | time=24ms
+22:47:55.804 INFO  Sensor HTML [web]
+22:47:55.945 INFO  Sensor HTML [web] (done) | time=141ms
+22:47:55.945 INFO  Sensor XML Sensor [xml]
+22:47:55.949 INFO  7 source files to be analyzed
+22:47:56.139 INFO  7/7 source files have been analyzed
+22:47:56.139 INFO  Sensor XML Sensor [xml] (done) | time=194ms
+22:47:56.139 INFO  Sensor TextAndSecretsSensor [text]
+22:47:56.146 INFO  88 source files to be analyzed
+22:47:56.308 INFO  88/88 source files have been analyzed
+22:47:56.309 INFO  Sensor TextAndSecretsSensor [text] (done) | time=170ms
+22:47:56.309 INFO  Sensor VB.NET Project Type Information [vbnet]
+22:47:56.310 INFO  Sensor VB.NET Project Type Information [vbnet] (done) | time=0ms
+22:47:56.310 INFO  Sensor VB.NET Analysis Log [vbnet]
+22:47:56.321 INFO  Sensor VB.NET Analysis Log [vbnet] (done) | time=11ms
+22:47:56.321 INFO  Sensor VB.NET Properties [vbnet]
+22:47:56.321 INFO  Sensor VB.NET Properties [vbnet] (done) | time=0ms
+22:47:56.321 INFO  Sensor IaC Docker Sensor [iac]
+22:47:56.327 INFO  0 source files to be analyzed
+22:47:56.366 INFO  0/0 source files have been analyzed
+22:47:56.367 INFO  Sensor IaC Docker Sensor [iac] (done) | time=46ms
+22:47:56.370 INFO  ------------- Run sensors on project
+22:47:56.415 INFO  Sensor Analysis Warnings import [csharp]
+22:47:56.416 INFO  Sensor Analysis Warnings import [csharp] (done) | time=1ms
+22:47:56.416 INFO  Sensor Zero Coverage Sensor
+22:47:56.418 INFO  Sensor Zero Coverage Sensor (done) | time=2ms
+22:47:56.418 INFO  Sensor Java CPD Block Indexer
+22:47:56.444 INFO  Sensor Java CPD Block Indexer (done) | time=26ms
+22:47:56.461 INFO  CPD Executor 11 files had no CPD blocks
+22:47:56.461 INFO  CPD Executor Calculating CPD for 33 files
+22:47:56.483 INFO  CPD Executor CPD calculation finished (done) | time=22ms
+22:47:56.539 INFO  Analysis report generated in 51ms, dir size=1.4 MB
+22:47:56.627 INFO  Analysis report compressed in 87ms, zip size=418.1 kB
+22:47:56.672 INFO  Analysis report uploaded in 45ms
+22:47:56.673 INFO  ANALYSIS SUCCESSFUL, you can find the results at: http://sonarqube:9000/dashboard?id=vprofile
+22:47:56.673 INFO  Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+22:47:56.673 INFO  More about the report processing at http://sonarqube:9000/api/ce/task?id=AaJxl2Pk6aT_33rRmIqx
+22:47:56.947 INFO  Analysis total time: 9.534 s
+22:47:56.948 INFO  EXECUTION SUCCESS
+22:47:56.948 INFO  Total time: 12.882s
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // withSonarQubeEnv
+[8m[0m[Pipeline] timeout
+Timeout set to expire in 10 min
+[8m[0m[Pipeline] {
+[8m[0m[Pipeline] waitForQualityGate
+Checking status of SonarQube task 'AaJxl2Pk6aT_33rRmIqx' on server 'sonar-pro'
+SonarQube task 'AaJxl2Pk6aT_33rRmIqx' status is 'IN_PROGRESS'
+SonarQube task 'AaJxl2Pk6aT_33rRmIqx' status is 'SUCCESS'
+SonarQube task 'AaJxl2Pk6aT_33rRmIqx' completed. Quality gate is 'OK'
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // timeout
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // withEnv
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // withEnv
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // stage
+[8m[0m[Pipeline] stage
+[8m[0m[Pipeline] { (Publish to Nexus Repository Manager)
+[8m[0m[Pipeline] tool
+[8m[0m[Pipeline] envVarsForTool
+[8m[0m[Pipeline] tool
+[8m[0m[Pipeline] envVarsForTool
+[8m[0m[Pipeline] withEnv
+[8m[0m[Pipeline] {
+[8m[0m[Pipeline] script
+[8m[0m[Pipeline] {
+[8m[0m[Pipeline] readMavenPom
+Did you forget the `def` keyword? WorkflowScript seems to be setting a field named pom (to a value of type Model) which could lead to memory leaks or other issues.
+[8m[0m[Pipeline] findFiles
+Did you forget the `def` keyword? WorkflowScript seems to be setting a field named filesByGlob (to a value of type FileWrapper[]) which could lead to memory leaks or other issues.
+[8m[0m[Pipeline] echo
+vprofile-v2.war target/vprofile-v2.war false 83275475 1797202058614
+Did you forget the `def` keyword? WorkflowScript seems to be setting a field named artifactPath (to a value of type String) which could lead to memory leaks or other issues.
+[8m[0m[Pipeline] fileExists
+Did you forget the `def` keyword? WorkflowScript seems to be setting a field named artifactExists (to a value of type Boolean) which could lead to memory leaks or other issues.
+[8m[0m[Pipeline] echo
+*** File: target/vprofile-v2.war, group: com.visualpathit, packaging: war, version v2 ARTVERSION
+[8m[0m[Pipeline] nexusArtifactUploader
+Uploading artifact vprofile-v2.war started....
+GroupId: com.visualpathit
+ArtifactId: vprofile
+Classifier: 
+Type: war
+Version: 5
+File: vprofile-v2.war
+Repository:vprofile-release
+Uploading artifact pom.xml started....
+GroupId: com.visualpathit
+ArtifactId: vprofile
+Classifier: 
+Type: pom
+Version: 5
+File: pom.xml
+Repository:vprofile-release
+Uploading: http://nexus:8081/repository/vprofile-release/com/visualpathit/vprofile/5/vprofile-5.war
+10 % completed (8.4 MB / 83 MB).
+20 % completed (17 MB / 83 MB).
+30 % completed (25 MB / 83 MB).
+40 % completed (34 MB / 83 MB).
+50 % completed (42 MB / 83 MB).
+60 % completed (50 MB / 83 MB).
+70 % completed (59 MB / 83 MB).
+80 % completed (67 MB / 83 MB).
+90 % completed (75 MB / 83 MB).
+100 % completed (83 MB / 83 MB).
+Uploaded: http://nexus:8081/repository/vprofile-release/com/visualpathit/vprofile/5/vprofile-5.war (83 MB at 28 MB/s)
+Uploading: http://nexus:8081/repository/vprofile-release/com/visualpathit/vprofile/5/vprofile-5.pom
+Uploaded: http://nexus:8081/repository/vprofile-release/com/visualpathit/vprofile/5/vprofile-5.pom (12 kB at 18 kB/s)
+Uploading artifact vprofile-v2.war completed.
+Uploading artifact pom.xml completed.
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // script
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // withEnv
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // stage
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // withEnv
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // withEnv
+[8m[0m[Pipeline] }
+[8m[0m[Pipeline] // node
+[8m[0m[Pipeline] End of Pipeline
+Finished: SUCCESS

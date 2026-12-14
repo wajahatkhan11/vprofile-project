@@ -1,0 +1,22 @@
+﻿=== DevOps Lab Assignment 2 - Docker Containers ===
+CONTAINER ID   NAMES       IMAGE                       STATUS       PORTS
+c1aae47fa037   nexus       sonatype/nexus3:latest      Up 4 hours   0.0.0.0:8081->8081/tcp, [::]:8081->8081/tcp
+9f8ad4ec876a   sonarqube   sonarqube:lts-community     Up 4 hours   0.0.0.0:9000->9000/tcp, [::]:9000->9000/tcp
+eaec2e375347   sonar-db    postgres:15-alpine          Up 4 hours   5432/tcp
+ed3d329b8b05   jenkins     jenkins/jenkins:lts-jdk21   Up 4 hours   0.0.0.0:50000->50000/tcp, [::]:50000->50000/tcp, 0.0.0.0:8090->8080/tcp, [::]:8090->8080/tcp
+
+=== Docker Network: devops-net ===
+sonarqube -> 172.21.0.4/16
+nexus -> 172.21.0.5/16
+sonar-db -> 172.21.0.3/16
+jenkins -> 172.21.0.2/16
+
+=== DevOps Persistent Volumes ===
+DRIVER    VOLUME NAME
+local     jenkins_home
+local     nexus-data
+local     sonar-postgres-data
+
+=== Container Connectivity Check (from jenkins over devops-net) ===
+SonarQube /api/system/status: {"id":"74C15348-AaJxXef3OP_NkJfTWJMF","version":"9.9.8.100196","status":"UP"}
+Nexus /service/rest/v1/status: HTTP 200

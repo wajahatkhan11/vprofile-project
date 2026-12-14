@@ -1,0 +1,18 @@
+﻿=== Nexus HTTP Status ===
+HTTP 200
+
+=== Nexus Startup Log Confirmation ===
+2026-12-13 21:56:17,903+0000 INFO  [main] *SYSTEM com.sonatype.nexus.bootstrap.entrypoint.pro.SonatypeNexusRepositoryApplication - Starting SonatypeNexusRepositoryApplication v3.99.2-01 using Java 25.0.5.1 with PID 1 (/opt/sonatype/nexus/bin/sonatype-nexus-repository-3.99.2-01.jar started by nexus in /opt/sonatype/nexus)
+2026-12-13 22:16:25,056+0000 INFO  [main] *SYSTEM com.sonatype.nexus.bootstrap.entrypoint.pro.SonatypeNexusRepositoryApplication - Starting SonatypeNexusRepositoryApplication v3.99.2-01 using Java 25.0.5.1 with PID 1 (/opt/sonatype/nexus/bin/sonatype-nexus-repository-3.99.2-01.jar started by nexus in /opt/sonatype/nexus)
+2026-12-13 22:17:03,168+0000 INFO  [jetty-main-1] *SYSTEM org.eclipse.jetty.server.AbstractConnector - Started oejs.ServerConnector@6268095b{HTTP/1.1, (http/1.1)}{0.0.0.0:8081}
+Started Sonatype Nexus COMMUNITY 3.99.2-01 (f1907823)
+2026-12-14 07:09:11,943+0000 INFO  [main] *SYSTEM com.sonatype.nexus.bootstrap.entrypoint.pro.SonatypeNexusRepositoryApplication - Starting SonatypeNexusRepositoryApplication v3.99.2-01 using Java 25.0.5.1 with PID 1 (/opt/sonatype/nexus/bin/sonatype-nexus-repository-3.99.2-01.jar started by nexus in /opt/sonatype/nexus)
+2026-12-14 07:09:58,513+0000 INFO  [jetty-main-1] *SYSTEM org.eclipse.jetty.server.AbstractConnector - Started oejs.ServerConnector@69151aa2{HTTP/1.1, (http/1.1)}{0.0.0.0:8081}
+Started Sonatype Nexus COMMUNITY 3.99.2-01 (f1907823)
+
+=== Verified Artifact in vprofile-release ===
+Repository: vprofile-release (maven2, hosted)
+Group:      com.visualpathit
+Artifact:   vprofile
+Version:    5
+Assets:     vprofile-5.war (83 MB), vprofile-5.pom (12 kB)

@@ -1,0 +1,71 @@
+﻿=== SonarQube System Status ===
+{"id":"74C15348-AaJxXef3OP_NkJfTWJMF","version":"9.9.8.100196","status":"UP"}
+
+=== SonarQube Compute Engine & Webhook Logs (Build #5 Task AaJxl2Pk6aT_33rRmIqx) ===
+2026.12.13 21:45:35 INFO  app[][o.s.a.SchedulerImpl] SonarQube is operational
+2026.12.13 21:51:21 INFO  app[][o.s.a.SchedulerImpl] SonarQube is operational
+2026.12.13 21:53:56 INFO  app[][o.s.a.SchedulerImpl] SonarQube is operational
+2026.12.13 22:16:38 INFO  app[][o.s.a.SchedulerImpl] SonarQube is operational
+2026.12.13 22:47:57 INFO  ce[][o.s.c.t.CeWorkerImpl] Execute task | project=vprofile | type=REPORT | id=AaJxl2Pk6aT_33rRmIqx | submitter=admin
+2026.12.13 22:47:57 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Extract report | status=SUCCESS | time=74ms
+2026.12.13 22:47:57 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Persist scanner context | status=SUCCESS | time=8ms
+2026.12.13 22:47:57 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Propagate analysis warnings from scanner report | status=SUCCESS | time=7ms
+2026.12.13 22:47:57 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Generate analysis UUID | status=SUCCESS | time=0ms
+2026.12.13 22:47:57 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Load analysis metadata | status=SUCCESS | time=10ms
+2026.12.13 22:47:57 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Initialize | status=SUCCESS | time=0ms
+2026.12.13 22:47:57 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Build tree of components | components=118 | status=SUCCESS | time=44ms
+2026.12.13 22:47:57 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Validate project | status=SUCCESS | time=3ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Load quality profiles | status=SUCCESS | time=732ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Load file hashes and statuses | status=SUCCESS | time=26ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Load Quality gate | status=SUCCESS | time=5ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Load new code period | status=SUCCESS | time=10ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Detect file moves | reportFiles=89 | dbFiles=89 | addedFiles=0 | status=SUCCESS | time=11ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Detect file moves in Pull Request scope | status=SUCCESS | time=0ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Load duplications | duplications=11 | status=SUCCESS | time=4ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Compute cross project duplications | status=SUCCESS | time=0ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Compute size measures | status=SUCCESS | time=9ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Compute new coverage | status=SUCCESS | time=150ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Compute coverage measures | status=SUCCESS | time=4ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Compute comment measures | status=SUCCESS | time=2ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Compute duplication measures | status=SUCCESS | time=3ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Compute size measures on new code | status=SUCCESS | time=12ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Compute language distribution | status=SUCCESS | time=3ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Compute test measures | status=SUCCESS | time=1ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Compute complexity measures | status=SUCCESS | time=1ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Load measure computers | status=SUCCESS | time=1ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Compute Quality Profile status | status=SUCCESS | time=9ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Execute component visitors | status=SUCCESS | time=383ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Checks executed after computation of measures | status=SUCCESS | time=0ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Compute Quality Gate measures | status=SUCCESS | time=4ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Compute Quality profile measures | status=SUCCESS | time=1ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Generate Quality profile events | status=SUCCESS | time=4ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Generate Quality gate events | status=SUCCESS | time=2ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Check upgrade possibility for not analyzed code files. | status=SUCCESS | time=0ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Persist scanner analysis cache | status=SUCCESS | time=7ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Persist components | status=SUCCESS | time=15ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Persist analysis | status=SUCCESS | time=2ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Persist analysis properties | status=SUCCESS | time=4ms
+2026.12.13 22:47:58 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Persist measures | inserts=62 | status=SUCCESS | time=5ms
+2026.12.13 22:47:59 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Persist live measures | insertsOrUpdates=4528 | status=SUCCESS | time=595ms
+2026.12.13 22:47:59 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Persist JSON measures | status=SUCCESS | time=1ms
+2026.12.13 22:47:59 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Persist duplication data | insertsOrUpdates=0 | status=SUCCESS | time=4ms
+2026.12.13 22:47:59 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Persist new ad hoc Rules | status=SUCCESS | time=335ms
+2026.12.13 22:47:59 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Persist issues | cacheSize=0 bytes | inserts=0 | updates=0 | merged=0 | status=SUCCESS | time=3ms
+2026.12.13 22:47:59 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Delete issue changes | changes=0 | status=SUCCESS | time=0ms
+2026.12.13 22:47:59 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Persist project links | status=SUCCESS | time=2ms
+2026.12.13 22:47:59 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Persist events | status=SUCCESS | time=3ms
+2026.12.13 22:48:00 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Persist sources | status=SUCCESS | time=142ms
+2026.12.13 22:48:00 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Persist cross project duplications | status=SUCCESS | time=0ms
+2026.12.13 22:48:00 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Enable analysis | status=SUCCESS | time=6ms
+2026.12.13 22:48:00 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Update last usage date of quality profiles | status=SUCCESS | time=9ms
+2026.12.13 22:48:00 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Purge db | status=SUCCESS | time=27ms
+2026.12.13 22:48:01 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Index analysis | status=SUCCESS | time=1020ms
+2026.12.13 22:48:01 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Update need issue sync for branch | status=SUCCESS | time=2ms
+2026.12.13 22:48:01 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Compute total Project ncloc | status=SUCCESS | time=3ms
+2026.12.13 22:48:01 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Publishing taint vulnerabilities events | status=SUCCESS | time=1ms
+2026.12.13 22:48:01 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Send issue notifications | newIssuesNotifs=0 | newIssuesDeliveries=0 | myNewIssuesNotifs=0 | myNewIssuesDeliveries=0 | changesNotifs=0 | changesDeliveries=0 | status=SUCCESS | time=2ms
+2026.12.13 22:48:01 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Publish task results | status=SUCCESS | time=0ms
+2026.12.13 22:48:01 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.s.ComputationStepExecutor] Trigger refresh of Portfolios and Applications | status=SUCCESS | time=0ms
+2026.12.13 22:48:01 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.p.a.p.PostProjectAnalysisTasksExecutor] Webhooks | globalWebhooks=1 | projectWebhooks=0 | status=SUCCESS | time=122ms
+2026.12.13 22:48:01 INFO  ce[AaJxl2Pk6aT_33rRmIqx][o.s.c.t.CeWorkerImpl] Executed task | project=vprofile | type=REPORT | id=AaJxl2Pk6aT_33rRmIqx | submitter=admin | status=SUCCESS | time=4064ms
+2026.12.14 07:09:33 INFO  app[][o.s.a.SchedulerImpl] SonarQube is operational
